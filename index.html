@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas | Secure Login</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-shell">
+      <header class="brand-panel">
+        <div class="brand-logo">A</div>
+        <div class="brand-copy">
+          <span class="brand-name">Atlas</span>
+          <span class="brand-tag">Secure workspace</span>
+        </div>
+      </header>
+
+      <section class="auth-card" id="loginCard">
+        <div class="card-top">
+          <p class="eyebrow">Welcome Back</p>
+          <h1>Secure access to your workspace</h1>
+          <p class="card-copy">Sign in to continue to your premium dashboard experience.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field-group">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="admin" autocomplete="username">
+          </div>
+
+          <div class="field-group">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" type="password" name="password" placeholder="••••••••" autocomplete="current-password">
+              <button type="button" id="togglePassword" class="toggle-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="checkbox-label">
+              <input id="remember" type="checkbox">
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="text-link" onclick="event.preventDefault()">Forgot password?</a>
+          </div>
+
+          <div id="loginError" class="login-error" role="alert" aria-live="assertive"></div>
+
+          <button class="primary-button" id="loginButton" type="submit">Login</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="loader-overlay hidden" id="loaderOverlay">
+    <div class="loader-backdrop"></div>
+    <div class="loader-panel">
+      <div class="loader-visual">
+        <div class="feather-glow"></div>
+        <div class="feather-flight">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="feather-icon">
+            <defs>
+              <linearGradient id="featherGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#dbf0ff" stop-opacity="0.68" />
+              </linearGradient>
+            </defs>
+            <path d="M18 88c10-32 56-54 74-62 6-2 16-5 20-16 2-7 0-13-6-11-7 2-18 9-28 16-22 14-40 28-60 61z" fill="url(#featherGradient)" stroke="rgba(255,255,255,0.32)" stroke-width="2"/>
+            <path d="M28 84c24-11 44-21 66-36" stroke="rgba(255,255,255,0.95)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feather-particles">
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
+        </div>
+      </div>
+      <div class="loader-copy">
+        <p id="loaderText">Preparing your workspace...</p>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
